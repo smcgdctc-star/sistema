@@ -1,0 +1,19 @@
+# Ambientes virtuais e cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Banco SQLite local e arquivos temporários
+*.db
+*.db-shm
+*.db-wal
+storage/*
+!storage/.gitkeep
+
+# Segredos e credenciais (NUNCA enviar para o GitHub!)
+.env
+.streamlit/secrets.toml
+credentials.json
+token.json

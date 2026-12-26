@@ -1,0 +1,31 @@
+name: Bots Automáticos SLC (5 dias, 24h e 2h)
+
+on:
+  schedule:
+    # Roda a cada hora para lembretes de 24h e 2h e varredura de 5 dias (idempotente por flags)
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  executar-bots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Executar varredura de bots no Neon
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: python run_bots.py --job all
